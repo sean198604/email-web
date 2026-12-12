@@ -48,6 +48,7 @@ export default function AiIntroPage() {
   const [tone, setTone] = useState("");
   const [senderName, setSenderName] = useState("");
   const [senderTitle, setSenderTitle] = useState("");
+  const [senderCompany, setSenderCompany] = useState("");
 
   const [generating, setGenerating] = useState(false);
   const [html, setHtml] = useState("");
@@ -111,6 +112,7 @@ export default function AiIntroPage() {
           tone,
           senderName,
           senderTitle,
+          senderCompany,
         }),
       });
       const data = await res.json();
@@ -118,7 +120,7 @@ export default function AiIntroPage() {
         setHtml(data.html);
         if (!tplSubject)
           setTplSubject(
-            company ? `Introduction - EGO International × ${company}` : "Introduction - EGO International"
+            company ? `Introduction - ${company}` : "Introduction"
           );
         if (!tplName)
           setTplName(company ? `${company} 介绍信` : "AI 介绍信");
@@ -270,6 +272,10 @@ export default function AiIntroPage() {
                 <Label>语气（可选）</Label>
                 <Input value={tone} onChange={(e) => setTone(e.target.value)} placeholder="专业且友好" />
               </div>
+            </div>
+            <div>
+              <Label>发件人公司（可选）</Label>
+              <Input value={senderCompany} onChange={(e) => setSenderCompany(e.target.value)} placeholder="你的公司名称" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>

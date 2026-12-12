@@ -21,9 +21,17 @@ export async function middleware(request: NextRequest) {
     );
   }
 
+  const unauthorized = (request: NextRequest) => {
+    // API 请求返回 401 JSON，避免前端拿到登录页 HTML 导致 JSON 解析失败
+    if (request.nextUrl.pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "未登录" }, { status: 401 });
+    }
+    return NextResponse.redirect(new URL("/login", request.url));
+  };
+
   const token = request.cookies.get("email-token")?.value;
   if (!token) {
-    return NextResponse.redirect(new URL("/login", request.url));
+    return unauthorized(request);
   }
 
   try {
@@ -31,7 +39,7 @@ export async function middleware(request: NextRequest) {
     await jwtVerify(token, secret);
     return NextResponse.next();
   } catch {
-    return NextResponse.redirect(new URL("/login", request.url));
+    return unauthorized(request);
   }
 }
 

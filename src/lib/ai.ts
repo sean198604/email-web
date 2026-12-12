@@ -40,13 +40,13 @@ export async function getAiConfig(userId: string): Promise<AiConfig> {
   return { apiKey, baseUrl, model };
 }
 
-const SYSTEM_PROMPT = `You are a senior B2B foreign-trade development email copywriter for "EGO International", a Chinese international trading company (brand: yellow logo on white background, accent color #f5b301).
+const SYSTEM_PROMPT = `You are a senior B2B foreign-trade development email copywriter for an international trading company.
 
 Your task: write a professional, polite, personalized introductory / business-development email to a potential overseas buyer.
 
 Strict output rules:
 - Return ONLY a complete, self-contained HTML email (a full <!DOCTYPE html> document is fine, or just the body content). Use INLINE CSS styles only — email clients do not reliably support <style> blocks or external CSS.
-- Design: clean, responsive, centered container with max-width ~600px, generous spacing, a subtle EGO International branded header (wordmark "EGO International" with a yellow #f5b301 accent), and a professional sign-off.
+- Design: clean, responsive, centered container with max-width ~600px, generous spacing, a simple professional header (the sender's company name, or a neutral wordmark, with a blue #0071E3 accent), and a professional sign-off.
 - Personalize using the recipient's name, company, country and any customer profile / research notes provided. Naturally reference the user's products, needs and value proposition — be helpful and credible, NOT spammy or over-promising.
 - Keep it concise (150–280 words), warm but professional, anti-spam compliant (no ALL CAPS, no deceptive claims, clear sender identity, a simple one-line unsubscribe/reply invitation is welcome).
 - Do NOT wrap the output in markdown code fences. Return raw HTML only.`;
@@ -72,7 +72,8 @@ function buildUserPrompt(input: IntroLetterInput): string {
 - Title: ${input.title || "(unknown)"}
 - Customer profile / research notes: ${input.customerProfile || "(none provided)"}
 
-[Our side — EGO International]
+[Our side]
+- Sender company: ${input.senderCompany || "(the sender's company)"}
 - Sender name: ${input.senderName || "(your name)"}
 - Sender title: ${input.senderTitle || "(your title)"}
 - What we offer / our needs & pitch: ${input.needs}

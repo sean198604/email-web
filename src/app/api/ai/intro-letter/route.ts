@@ -20,6 +20,7 @@ export async function POST(request: NextRequest) {
       tone,
       senderName,
       senderTitle,
+      senderCompany,
     } = body;
 
     if (!needs || !String(needs).trim()) {
@@ -72,6 +73,7 @@ export async function POST(request: NextRequest) {
       tone: tone || null,
       senderName: senderName || null,
       senderTitle: senderTitle || null,
+      senderCompany: senderCompany || null,
     };
 
     const html = await generateIntroLetter(input, config);

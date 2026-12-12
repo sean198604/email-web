@@ -45,6 +45,23 @@ export async function POST(request: Request) {
     });
     await setAuthCookie(token);
 
+    // 新用户开箱即用：播种默认邮件模板（异常不阻塞注册）
+    try {
+      await prisma.template.createMany({
+        data: DEFAULT_TEMPLATES.map((t) => ({
+          userId: user.id,
+          name: t.name,
+          subject: t.subject,
+          htmlContent: t.htmlContent,
+          textContent: t.textContent ?? null,
+          category: t.category ?? null,
+          variables: "[]",
+        })),
+      });
+    } catch (seedError) {
+      console.error("Seed default templates on register error:", seedError);
+    }
+
     return NextResponse.json({ user });
   } catch (error) {
     console.error("Register error:", error);

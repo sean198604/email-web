@@ -12,7 +12,7 @@ export function LogoBadge({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "shrink-0 overflow-hidden rounded-2xl bg-white/90 shadow-sm ring-1 ring-foreground/5 flex items-center justify-center",
+        "shrink-0 overflow-hidden rounded-xl bg-card border border-border flex items-center justify-center",
         className
       )}
     >

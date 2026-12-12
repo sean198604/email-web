@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  Users,
-  Server,
-  Send,
-  Play,
-  TrendingUp,
-} from "lucide-react";
+import { TrendingUp } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -56,38 +50,10 @@ interface SendRecord {
 }
 
 const statCards = [
-  {
-    key: "totalContacts" as const,
-    label: "联系人总数",
-    icon: Users,
-    color: "border-l-blue-500",
-    bgColor: "bg-blue-500/10",
-    iconColor: "text-blue-500",
-  },
-  {
-    key: "totalAccounts" as const,
-    label: "发件账号",
-    icon: Server,
-    color: "border-l-green-500",
-    bgColor: "bg-green-500/10",
-    iconColor: "text-green-500",
-  },
-  {
-    key: "todaySent" as const,
-    label: "今日发送",
-    icon: Send,
-    color: "border-l-orange-500",
-    bgColor: "bg-orange-500/10",
-    iconColor: "text-orange-500",
-  },
-  {
-    key: "activeTasks" as const,
-    label: "活跃任务",
-    icon: Play,
-    color: "border-l-purple-500",
-    bgColor: "bg-purple-500/10",
-    iconColor: "text-purple-500",
-  },
+  { key: "totalContacts" as const, label: "联系人总数" },
+  { key: "totalAccounts" as const, label: "发件账号" },
+  { key: "todaySent" as const, label: "今日发送" },
+  { key: "activeTasks" as const, label: "活跃任务" },
 ];
 
 export default function DashboardPage() {
@@ -156,7 +122,7 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">仪表盘</h1>
+          <h1 className="text-[26px] font-semibold leading-tight">仪表盘</h1>
           <p className="text-muted-foreground text-sm mt-1">
             邮件群发系统运行概览
           </p>
@@ -170,31 +136,14 @@ export default function DashboardPage() {
       {/* Stat Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {statCards.map((card) => {
-          const Icon = card.icon;
           const value = stats ? stats[card.key] : 0;
           return (
-            <Card
-              key={card.key}
-              className={`border-l-4 ${card.color} shadow-sm`}
-            >
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-muted-foreground">
-                      {card.label}
-                    </p>
-                    <p className="text-3xl font-bold mt-1">
-                      {typeof value === "number"
-                        ? value.toLocaleString()
-                        : value}
-                    </p>
-                  </div>
-                  <div className={`p-3 rounded-lg ${card.bgColor}`}>
-                    <Icon className={`h-5 w-5 ${card.iconColor}`} />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <div key={card.key} className="border border-border rounded-xl px-5 py-4 bg-card">
+              <p className="text-sm text-muted-foreground">{card.label}</p>
+              <p className="text-2xl font-semibold ss-num mt-1">
+                {typeof value === "number" ? value.toLocaleString() : value}
+              </p>
+            </div>
           );
         })}
       </div>
@@ -218,8 +167,8 @@ export default function DashboardPage() {
                   <YAxis className="text-xs" />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "hsl(var(--card))",
-                      border: "1px solid hsl(var(--border))",
+                      backgroundColor: "var(--card)",
+                      border: "1px solid var(--border)",
                       borderRadius: "8px",
                     }}
                     labelFormatter={(label) => `日期: ${label}`}
@@ -227,7 +176,7 @@ export default function DashboardPage() {
                   />
                   <Bar
                     dataKey="count"
-                    fill="hsl(var(--primary))"
+                    fill="var(--primary)"
                     radius={[4, 4, 0, 0]}
                   />
                 </BarChart>

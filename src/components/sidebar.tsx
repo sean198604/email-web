@@ -65,8 +65,8 @@ export function Sidebar() {
 
   return (
     <>
-      {/* 移动端顶部栏 */}
-      <div className="md:hidden fixed top-0 inset-x-0 z-50 h-14 flex items-center gap-2 px-3 backdrop-blur-2xl bg-sidebar/70 border-b border-foreground/10">
+      {/* 移动端顶部栏 · 56px 细线 */}
+      <div className="md:hidden fixed top-0 inset-x-0 z-50 h-14 flex items-center gap-2 px-3 bg-sidebar border-b border-border">
         <Button
           variant="ghost"
           size="icon"
@@ -82,20 +82,20 @@ export function Sidebar() {
       {/* 移动端遮罩 */}
       {mobileOpen && (
         <div
-          className="md:hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
+          className="md:hidden fixed inset-0 z-40 bg-black/30"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
       <aside
         className={cn(
-          "w-56 h-full backdrop-blur-2xl bg-sidebar/60 border-r border-foreground/10 text-foreground flex flex-col shrink-0 shadow-[0_0_30px_rgba(15,23,42,0.08)]",
-          "fixed inset-y-0 left-0 z-50 transition-transform duration-300 ease-out",
+          "w-56 h-full bg-sidebar border-r border-border text-foreground flex flex-col shrink-0",
+          "fixed inset-y-0 left-0 z-50 transition-transform duration-200 ease-out",
           "md:static md:z-auto md:translate-x-0",
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
-      <div className="h-16 flex items-center px-4 border-b border-foreground/10">
+      <div className="h-14 flex items-center px-4 border-b border-border">
         <LogoBadge className="h-9 w-9 rounded-xl mr-2 shrink-0" />
         <span className="font-semibold text-foreground text-sm truncate">邮件群发工具</span>
       </div>
@@ -112,10 +112,10 @@ export function Sidebar() {
               href={item.href}
               onClick={() => setMobileOpen(false)}
               className={cn(
-                "flex items-center gap-3 px-4 py-2.5 mx-2 rounded-xl text-sm transition-all",
+                "flex items-center gap-3 px-4 py-2.5 mx-2 rounded-lg text-sm transition-colors duration-150",
                 isActive
-                  ? "bg-primary/20 text-primary font-medium shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--primary),transparent_70%)]"
-                  : "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
+                  ? "bg-primary/10 text-primary font-medium"
+                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
               )}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -125,7 +125,7 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="p-3 border-t border-foreground/10 space-y-3">
+      <div className="p-3 border-t border-border space-y-3">
         {user && (
           <div className="flex items-center gap-2 px-2">
             <div className="h-7 w-7 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
@@ -144,7 +144,7 @@ export function Sidebar() {
             setMobileOpen(false);
             handleLogout();
           }}
-          className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-foreground/5"
+          className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-accent"
         >
           <LogOut className="h-4 w-4 mr-2" />
           退出登录
