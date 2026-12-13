@@ -1,5 +1,7 @@
 # email-web 部署到 PocketBay 说明（托管 PostgreSQL 版）
 
+> ⚠️ **已废弃（2026-12-13）**：已彻底放弃 PocketBay 托管部署，线上统一改为阿里云服务器自建（https://mail.seans.cc.cd ，47.79.93.141:5051，SQLite 命名卷）。本文档仅作历史留档，不再适用；请勿按此操作。
+
 > 产物：`D:\EMAIL\email-web-pocketbay.zip`（已排除 node_modules/.next/.git/.env/本地数据库/生成的 prisma 客户端，约 0.42 MB）
 > 平台：https://pocketbay.com —— 面向 AI 应用的一键部署平台，自动构建 + 自动 HTTPS + `*.pocketbay.app` 子域。
 > 数据库：平台**每项目独立托管 PostgreSQL**，部署成功时注入 `DATABASE_URL`（经平台数据库代理）。

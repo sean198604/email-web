@@ -6,7 +6,7 @@ export function getTrackingBaseUrl(): string {
   return (
     process.env.APP_URL ||
     (process.env.NODE_ENV === "production"
-      ? "https://email.pocketbay.app"
+      ? "https://mail.seans.cc.cd"
       : "http://localhost:5051")
   );
 }

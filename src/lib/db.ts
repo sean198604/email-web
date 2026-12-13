@@ -5,9 +5,9 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function createClient() {
-  // 默认给一个 postgres 占位串：PocketBay 构建期不会注入 DATABASE_URL，
+  // 默认给一个 postgres 占位串：平台构建期可能不注入 DATABASE_URL，
   // 此时走纯 JS 的 PrismaPg 适配器，避免触碰 better-sqlite3 原生模块导致构建失败。
-  // 运行时平台会注入真实 postgresql:// 连接串；本地 Docker 注入 file: 路径走 SQLite。
+  // 若托管环境注入真实 postgresql:// 连接串则走 Postgres；本地 Docker 注入 file: 路径走 SQLite。
   const url = process.env.DATABASE_URL || "postgresql://db.invalid:5432/build_placeholder";
 
   // 平台托管 PostgreSQL：使用 @prisma/adapter-pg 驱动适配器（纯 JS，无需编译）。

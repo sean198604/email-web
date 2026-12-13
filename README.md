@@ -18,7 +18,7 @@ Email-Web 是一个面向销售与外贸团队的邮件营销工作台。它把�
 
 ## 🌐 在线演示
 
-Demo 站点：[https://email.pocketbay.app/](https://email.pocketbay.app/)
+Demo 站点：[https://mail.seans.cc.cd/](https://mail.seans.cc.cd/)
 
 > 合规提示：请仅向拥有合法联系基础并已取得相应授权的收件人发送邮件，遵守适用的反垃圾邮件、隐私与数据保护法规。
 
@@ -74,7 +74,7 @@ npm run dev
 | `ADMIN_EMAIL` | 首次管理需要 | 首次注册时用于识别管理员账户 |
 | `ADMIN_PASSWORD` | 首次管理需要 | 管理员注册密码 |
 | `COOKIE_SECURE` | 按环境 | HTTP 本地部署设为 `false`；HTTPS 公网部署设为 `true` |
-| `APP_URL` | 邮件追踪建议设置 | 收件人能访问的应用公网根地址，例如 `https://email.pocketbay.app`；不要以 `/` 结尾 |
+| `APP_URL` | 邮件追踪建议设置 | 收件人能访问的应用公网根地址，例如 `https://mail.seans.cc.cd`；不要以 `/` 结尾 |
 | `DEEPSEEK_API_KEY` | AI 功能可选 | AI 介绍信使用的 OpenAI 兼容 API Key |
 | `CARD_RESEARCH_BASE_URL` | 名片导入可选 | 名片宝服务地址 |
 
