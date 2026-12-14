@@ -30,6 +30,8 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+# 低内存机器（≤2G）构建降载：限制 Node 堆内存，避免 next build 触发 OOM 拖垮整机
+ENV NODE_OPTIONS=--max-old-space-size=1200
 RUN npx prisma generate
 RUN npm run build
 
