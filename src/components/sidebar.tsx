@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
   LayoutDashboard,
@@ -43,7 +43,6 @@ interface AuthUser {
 
 export function Sidebar() {
   const pathname = usePathname();
-  const router = useRouter();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -56,11 +55,21 @@ export function Sidebar() {
 
   const handleLogout = async () => {
     const res = await fetch("/api/auth/logout", { method: "POST" });
-    if (res.ok) {
-      toast.success("已退出登录");
-      router.push("/login");
-      router.refresh();
+    if (!res.ok) return;
+    const data = await res.json().catch(() => ({}));
+
+    if (typeof data.ssoLogout === "string" && data.ssoLogout) {
+      // 统一登录：SSO 登出只接受 POST，用整页表单提交（同站点，cookie 会带上）
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = data.ssoLogout;
+      document.body.appendChild(form);
+      form.submit();
+      return;
     }
+
+    toast.success("已退出登录");
+    window.location.href = "/login";
   };
 
   return (

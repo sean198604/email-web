@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,20 @@ import { LogoBadge } from "@/components/logo-badge";
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({ email: "", password: "" });
+
+  // 统一登录已生效（网关注入身份）时，直接进系统，不再让用户看到邮箱登录框
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then(async (res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (alive && data?.user) window.location.replace("/");
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,7 +68,7 @@ export default function LoginPage() {
             <LogoBadge className="h-16 w-16" />
           </div>
           <CardTitle className="text-2xl">邮件群发工具</CardTitle>
-          <CardDescription>使用 Email-Web 账号登录</CardDescription>
+          <CardDescription>统一登录 · 与站点其他项目共用一次登录</CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">

@@ -8,7 +8,7 @@ services:
     image: email-web:latest
     container_name: email-web
     ports:
-      - "5051:5051"
+      - "127.0.0.1:5051:5051"
     environment:
       NODE_ENV: production
       PORT: "5051"
@@ -18,19 +18,30 @@ services:
       # JWT 签名密钥：从 .env 读取（openssl rand -base64 48 生成），请勿在此硬编码
       JWT_SECRET: ${JWT_SECRET}
       # 通过 http://(非 HTTPS) 访问时必须设为 false，否则浏览器拒绝保存登录 cookie
-      COOKIE_SECURE: "false"
+      COOKIE_SECURE: "true"
       # 管理员引导：用该邮箱 + 密码注册，自动成为管理员(role=admin)，从 .env 读取，请勿硬编码
       ADMIN_EMAIL: ${ADMIN_EMAIL}
       # 管理员密码：从 .env 读取，请勿在此硬编码
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      # 统一登录（sean-sso 网关）：网关注入 X-SSO-User / X-SSO-Email / X-SSO-Roles
+      SSO_HEADER_SECRET: ${SSO_HEADER_SECRET}
+      # 多用户模式：管理员名单（逗号分隔），名单外的注册用户自动建普通账号
+      SSO_ADMIN_USERS: ${SSO_ADMIN_USERS:-sean}
+      # SSO 未下发邮箱时，用 用户名@该域名 作为本地账号唯一键
+      SSO_EMAIL_DOMAIN: ${SSO_EMAIL_DOMAIN:-seans.cc.cd}
+      # 历史单用户账号：仅在首次登录时接管旧数据，可留空
+      SSO_USER_EMAIL: ${SSO_USER_EMAIL:-}
+      SSO_BASE_URL: "https://sso.seans.cc.cd"
       # 名片宝地址（customer-research, 端口 7004）：容器内通过 host.docker.internal 访问宿主机
       CARD_RESEARCH_BASE_URL: ${CARD_RESEARCH_BASE_URL:-http://host.docker.internal:7004}
       # 邮件追踪基址：本地用 localhost:5051；公网部署设为 https://mail.seans.cc.cd
-      APP_URL: ${APP_URL:-http://localhost:5051}
+      APP_URL: ${APP_URL:-https://mail.seans.cc.cd}
       # AI 介绍信：DeepSeek（OpenAI 兼容协议），从 .env 读取，请勿硬编码
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
       DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com/v1}
       DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+    extra_hosts:
+      host.docker.internal: host-gateway
     volumes:
       # SQLite 数据持久化（容器内写入，不随容器销毁丢失）
       - email_data:/app/data
