@@ -32,6 +32,10 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 # 低内存机器（≤2G）构建降载：限制 Node 堆内存，避免 next build 触发 OOM 拖垮整机
 ENV NODE_OPTIONS=--max-old-space-size=1200
+# 构建期指定 SQLite 连接串：让 db.ts 走 SQLite 适配器，与 schema.sqlite.prisma 的 provider 匹配。
+# 否则 db.ts 默认用 postgres 占位串 → 选 PrismaPg 适配器 → 与 sqlite provider 冲突导致 next build 失败。
+# 运行时由 docker-compose/database 注入真实 DATABASE_URL 覆盖，此值仅构建期生效。
+ENV DATABASE_URL=file:/tmp/build.db
 RUN npx prisma generate
 RUN npm run build
 
