@@ -53,3 +53,7 @@ next-env.d.ts
 # local curl cookie jars / temp files
 c.txt
 *.cookie
+
+# local backups (never commit)
+.bak-*/
+*.bak
